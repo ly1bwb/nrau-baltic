@@ -11,27 +11,19 @@ titleTemplate: false
 
 <ClientOnly><ContestTimer /></ClientOnly>
 
-## NRAU-Baltic contest 2026
+## NRAU-Baltic contest 2027
 
-NRAU-Baltic Working Group kindly invites all radio amateurs of the Nordics and Baltics to participate in the annual **NRAU-Baltic contest 2026**, on the 11th of January, 2026.
+NRAU-Baltic Working Group kindly invites all radio amateurs of the Nordics and Baltics to participate in the annual **NRAU-Baltic contest 2027**, on the 10th of January, 2027.
 
-<h2 style="color: red;">Important notice! Contest time has been adjusted by 30 minutes. New time SSB 0600-0800 / CW 0830-1030 UTC</h2>
+Contest time has been adjusted last year. New times: SSB 0600-0800 / CW 0830-1030 UTC
 
+<!-- 
 **[SUBMIT YOUR LOGS FOR 2026 HERE >>](https://logs.nraubaltic.eu/submit/695e6295dd20b3166a0ce861)**
+--> 
 
-This year the contest is hosted by **EDR - Denmark**.
+This year the contest is hosted by **ERAÜ - Estonia**.
 
-_- Arne OZ4VW_
-
-## NRAU-Baltic contest 2025 results!
-
-On behalf of the NRAU-Baltic Working Group, we proudly announce the final results of the NRAU-Baltic contest 2025! 🎉
-
-Sincere congratulations to the winning team 🥇 Latvia 🇱🇻 !!!
-
-All the scores are now available on our website: [by country](/countries) and results for [CW](/cw), [PH](/ph), and [Mixed](/mixed) categories. 
-
-Please also check out the link to [final results](https://logs.nraubaltic.eu/results/6777b7bc8a96487522d6b473/final?eventId=6777b7bc8a96487522d6b473) and the [soapbox](https://logs.nraubaltic.eu/results/6777b7bc8a96487522d6b473/soapbox) on the submission website. 
+_Full announcement and invitation by ERAÜ will follow soon._
 
 ## NRAU-Baltic contest schedule 2025-2031
 
