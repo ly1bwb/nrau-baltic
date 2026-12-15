@@ -3,8 +3,9 @@ import { computed } from "vue";
 import { createColumnHelper } from "@tanstack/vue-table";
 import Table from "@/theme/Table.vue";
 import { data as results } from "@/results.data";
-import { filter, groupBy, map, orderBy, sumBy, take } from "lodash-es";
+import { filter, groupBy, map, orderBy } from "lodash-es";
 import { COUNTRY_FLAGS, type Country } from "@/regions";
+import { getCountryModeScore } from "@/countryScore";
 
 type CountryResult = {
 	COUNTRY: Country;
@@ -24,8 +25,8 @@ const countryResults = computed<CountryResult[]>(() => {
 			COUNTRY: country as Country,
 			CW_CALLS: filter(countryResult, { MODE: "CW" }).length,
 			PH_CALLS: filter(countryResult, { MODE: "PH" }).length,
-			CW_SCORE: sumBy(take(filter(countryResult, { MODE: "CW" }), 10), "SCORE"),
-			PH_SCORE: sumBy(take(filter(countryResult, { MODE: "PH" }), 10), "SCORE"),
+			CW_SCORE: getCountryModeScore(countryResult, "CW", props.year),
+			PH_SCORE: getCountryModeScore(countryResult, "PH", props.year),
 		})),
 		(result) => result.CW_SCORE + result.PH_SCORE,
 		"desc",

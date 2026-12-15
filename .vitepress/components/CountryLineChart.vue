@@ -21,9 +21,11 @@ import type {
 import VChart from "vue-echarts";
 import { computed } from "vue";
 import { useDark } from "@vueuse/core";
+import { filter } from "lodash-es";
 
 import { data as results } from "@/results.data.js";
 import { COUNTRIES } from "@/regions";
+import { getCountryScore } from "@/countryScore";
 
 type EChartsOption = ComposeOption<
 	| TitleComponentOption
@@ -51,23 +53,9 @@ const availableYears = Object.keys(results).map(Number);
 const countryScores: LineSeriesOption[] = COUNTRIES.map((country) => ({
 	name: country,
 	type: "line",
-	data: Object.values(results).map((yearResult) => {
-		const countryResults = yearResult.filter(
-			(result) => result.COUNTRY === country,
-		);
-		const countryCWResults = countryResults
-			.filter((result) => result.MODE === "CW")
-			.slice(0, 10);
-
-		const countryPHResults = countryResults
-			.filter((result) => result.MODE === "PH")
-			.slice(0, 10);
-
-		return [...countryCWResults, ...countryPHResults].reduce(
-			(scoreSum, result) => scoreSum + result.SCORE,
-			0,
-		);
-	}),
+	data: availableYears.map((year) =>
+		getCountryScore(filter(results[year], { COUNTRY: country }), year),
+	),
 }));
 
 const isDark = useDark({ storageKey: "vitepress-theme-appearance" });
