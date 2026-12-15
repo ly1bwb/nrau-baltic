@@ -35,7 +35,7 @@ Please pay attention to frequency limits, QSO made outside of the limits will gi
 
 ## National competition
 
-The sum of best ten (10) CW scores and best ten (10) SSB scores in each country will represent each country score.
+The sum of all CW scores and all SSB scores in each country will represent each country score.
 The results of the national competition will also be listed.
 
 ## Message
