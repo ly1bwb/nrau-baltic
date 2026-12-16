@@ -19,7 +19,8 @@ const stacked = ref(false);
 
 # Countries
 
-Country score is the sum of best 10 CW scores and best 10 SSB scores of each country
+Country score is the sum of all CW scores and all SSB scores in each country. Until 2026, only the best 10 CW scores and best 10 SSB scores of each country were counted.
+
 <Switch v-model="stacked" label="Stacked" class="my-4" />
 <CountryLineChart :stacked="stacked" @highlightYear="(year) => selectedYear = year" class="mb-4" />
 

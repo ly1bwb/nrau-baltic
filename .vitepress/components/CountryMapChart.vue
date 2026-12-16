@@ -17,15 +17,8 @@ interface Map extends mapboxgl.Map {
 
 import { data as results } from "@/results.data.js";
 import { countryColorMap } from "@/regions";
-import {
-	filter,
-	flatMap,
-	groupBy,
-	mapValues,
-	sumBy,
-	take,
-	values,
-} from "lodash-es";
+import { getCountryScore } from "@/countryScore";
+import { flatMap, groupBy, mapValues, values } from "lodash-es";
 
 const props = defineProps<{ selectedYear: number }>();
 
@@ -34,13 +27,10 @@ mapboxgl.accessToken =
 const mapContainer = ref(null);
 const map = shallowRef<Map>();
 
-const countryScores = mapValues(results, (yearResult) =>
-	mapValues(groupBy(yearResult, "COUNTRY"), (countryResults) => {
-		const countryCWResults = take(filter(countryResults, { MODE: "CW" }), 10);
-		const countryPHResults = take(filter(countryResults, { MODE: "PH" }), 10);
-
-		return sumBy([...countryCWResults, ...countryPHResults], "SCORE");
-	}),
+const countryScores = mapValues(results, (yearResult, year) =>
+	mapValues(groupBy(yearResult, "COUNTRY"), (countryResults) =>
+		getCountryScore(countryResults, Number(year)),
+	),
 );
 
 const isDark = useDark({ storageKey: "vitepress-theme-appearance" });
